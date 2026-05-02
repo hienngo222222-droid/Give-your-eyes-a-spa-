@@ -1,0 +1,626 @@
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--red:#C8102E;--red-dark:#9B0C22;--red-light:#FDEAEA;--gray-100:#F7F7F7;--gray-200:#EFEFEF;--gray-600:#666;--gray-900:#1A1A1A;--white:#FFFFFF}
+body{font-family:'PingFang TC','Microsoft JhengHei','Noto Sans CJK TC',sans-serif;background:#fff;color:var(--gray-900);line-height:1.7;overflow-x:hidden}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+header{position:sticky;top:0;z-index:100;background:#fff;border-bottom:1px solid #eee;padding:0 2rem}
+.header-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:1.5rem;height:72px}
+.header-divider{width:1px;height:36px;background:#ddd}
+.header-text h1{font-size:13px;color:var(--gray-600);font-weight:400;line-height:1.3}
+.header-text p{font-size:15px;color:var(--gray-900);font-weight:500}
+.header-nav{margin-left:auto;display:flex;gap:1.5rem}
+.header-nav a{font-size:14px;color:var(--gray-600);text-decoration:none;cursor:pointer;transition:color 0.2s}
+.header-nav a:hover{color:var(--red)}
+.btn-vote-nav{background:var(--red);color:#fff!important;padding:8px 20px;border-radius:100px;font-size:13px;font-weight:500;transition:background 0.2s!important}
+.btn-vote-nav:hover{background:var(--red-dark)!important}
+.hero{background:#fff;padding:5rem 2rem 4rem;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-80px;right:-80px;width:400px;height:400px;border-radius:50%;background:var(--red-light);opacity:0.5;pointer-events:none}
+.hero::after{content:'';position:absolute;bottom:-60px;left:-60px;width:280px;height:280px;border-radius:50%;background:#FFF0F0;pointer-events:none}
+.hero-inner{max-width:800px;margin:0 auto;position:relative;z-index:1}
+.hero-slogan{font-size:clamp(2rem,5vw,3.2rem);font-weight:700;color:var(--red);line-height:1.3;margin-bottom:1rem;letter-spacing:-0.5px}
+.hero-slogan span{color:var(--gray-900)}
+.hero-sub{font-size:1.1rem;color:var(--gray-600);margin-bottom:0.5rem}
+.hero-org{font-size:0.95rem;color:var(--red);font-weight:500;margin-bottom:2.5rem}
+.hero-buttons{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:var(--red);color:#fff;padding:14px 36px;border-radius:100px;border:none;font-size:1rem;font-weight:500;cursor:pointer;font-family:inherit;transition:background 0.2s,transform 0.1s}
+.btn-primary:hover{background:var(--red-dark);transform:translateY(-1px)}
+.btn-primary:active{transform:scale(0.98)}
+.btn-outline{background:#fff;color:var(--red);padding:14px 36px;border-radius:100px;border:2px solid var(--red);font-size:1rem;font-weight:500;cursor:pointer;font-family:inherit;transition:all 0.2s}
+.btn-outline:hover{background:var(--red-light)}
+.hearts-row{display:flex;justify-content:center;gap:0.5rem;margin:2rem 0;flex-wrap:wrap}
+.heart-icon{font-size:1.5rem;animation:pulse 2s ease-in-out infinite}
+.heart-icon:nth-child(2){animation-delay:0.3s}
+.heart-icon:nth-child(3){animation-delay:0.6s}
+.heart-icon:nth-child(4){animation-delay:0.9s}
+.heart-icon:nth-child(5){animation-delay:1.2s}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:0.7}50%{transform:scale(1.2);opacity:1}}
+.stats-bar{background:var(--red);color:#fff;padding:2rem;text-align:center}
+.stats-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1.5rem}
+.stat-num{font-size:2rem;font-weight:700;line-height:1}
+.stat-label{font-size:0.85rem;opacity:0.85;margin-top:0.25rem}
+section{padding:4rem 2rem}
+.section-inner{max-width:1100px;margin:0 auto}
+.section-tag{display:inline-block;background:var(--red-light);color:var(--red);font-size:0.8rem;font-weight:500;padding:4px 14px;border-radius:100px;margin-bottom:0.75rem;letter-spacing:0.5px}
+.section-title{font-size:clamp(1.5rem,3vw,2rem);font-weight:700;color:var(--gray-900);margin-bottom:1rem;line-height:1.3}
+.section-title em{color:var(--red);font-style:normal}
+.section-desc{font-size:1rem;color:var(--gray-600);max-width:640px;line-height:1.8}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;margin-top:2rem}
+.about-visual{background:var(--gray-100);border-radius:16px;padding:2.5rem;text-align:center}
+.about-visual-desc{font-size:0.9rem;color:var(--gray-600);margin-top:1rem;line-height:1.7}
+.about-list{list-style:none;margin-top:1.5rem}
+.about-list li{padding:0.75rem 0;border-bottom:1px solid #eee;font-size:0.95rem;color:var(--gray-900);display:flex;gap:0.75rem;align-items:flex-start}
+.about-list li::before{content:'';width:8px;height:8px;background:var(--red);border-radius:50%;flex-shrink:0;margin-top:7px}
+.steps-bg{background:var(--gray-100)}
+.steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;margin-top:2.5rem}
+.step-card{background:#fff;border-radius:16px;padding:1.75rem;border:1px solid #eee;position:relative}
+.step-num{font-size:3rem;font-weight:700;color:var(--red-light);line-height:1;margin-bottom:0.5rem}
+.step-title{font-size:1rem;font-weight:600;color:var(--gray-900);margin-bottom:0.5rem}
+.step-desc{font-size:0.875rem;color:var(--gray-600);line-height:1.7}
+.step-arrow{position:absolute;right:-12px;top:50%;transform:translateY(-50%);width:24px;height:24px;background:var(--red);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;z-index:1}
+.vote-section{background:#fff}
+.vote-box{background:var(--gray-100);border-radius:20px;padding:2.5rem;margin-top:2.5rem}
+.vote-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;flex-wrap:wrap;gap:1rem}
+.vote-title{font-size:1.1rem;font-weight:600;color:var(--gray-900)}
+.vote-counter{display:flex;align-items:center;gap:0.75rem;background:#fff;border-radius:100px;padding:8px 20px;border:2px solid var(--red)}
+.vote-counter-label{font-size:0.85rem;color:var(--gray-600)}
+.vote-counter-num{font-size:1.4rem;font-weight:700;color:var(--red)}
+.causes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
+.cause-card{background:#fff;border-radius:12px;padding:1.25rem;border:2px solid transparent;cursor:pointer;transition:all 0.2s}
+.cause-card:hover{border-color:var(--red);transform:translateY(-2px)}
+.cause-card.voted{border-color:var(--red);background:var(--red-light)}
+.cause-icon{font-size:2rem;margin-bottom:0.5rem;display:block}
+.cause-name{font-size:0.9rem;font-weight:600;color:var(--gray-900);margin-bottom:0.25rem}
+.cause-votes{font-size:0.8rem;color:var(--gray-600)}
+.cause-bar{height:4px;background:#eee;border-radius:100px;margin-top:0.75rem;overflow:hidden}
+.cause-bar-fill{height:100%;background:var(--red);border-radius:100px;transition:width 0.5s ease}
+.vote-btn{display:flex;align-items:center;justify-content:center;gap:0.5rem;margin-top:0.75rem;width:100%;padding:8px 0;background:transparent;border:1.5px solid var(--red);border-radius:100px;color:var(--red);font-size:0.8rem;font-weight:500;cursor:pointer;font-family:inherit;transition:all 0.2s}
+.vote-btn:hover,.cause-card.voted .vote-btn{background:var(--red);color:#fff}
+.vote-remaining{text-align:center;margin-top:1.25rem;font-size:0.9rem;color:var(--gray-600)}
+.vote-remaining span{color:var(--red);font-weight:700}
+.vote-msg{text-align:center;padding:1rem;background:var(--red-light);border-radius:10px;color:var(--red);font-size:0.9rem;margin-top:1rem;display:none}
+.impact-bg{background:var(--red)}
+.impact-title{font-size:clamp(1.5rem,3vw,2rem);font-weight:700;color:#fff;margin-bottom:0.5rem}
+.impact-sub{color:rgba(255,255,255,0.8);font-size:0.95rem;margin-bottom:2.5rem}
+.impact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1.5rem}
+.impact-item{text-align:center;background:rgba(255,255,255,0.12);border-radius:16px;padding:1.75rem 1rem}
+.impact-num{font-size:2.2rem;font-weight:700;color:#fff;line-height:1}
+.impact-unit{font-size:1rem;font-weight:700;color:#fff}
+.impact-label{font-size:0.85rem;color:rgba(255,255,255,0.8);margin-top:0.4rem;line-height:1.5}
+.cta-section{text-align:center;padding:5rem 2rem;background:#fff}
+.cta-inner{max-width:640px;margin:0 auto}
+.cta-big{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:700;color:var(--gray-900);line-height:1.3;margin-bottom:1rem}
+.cta-big em{color:var(--red);font-style:normal}
+.cta-desc{font-size:1rem;color:var(--gray-600);margin-bottom:2rem;line-height:1.8}
+.cta-date{display:inline-block;background:var(--red-light);color:var(--red);padding:8px 24px;border-radius:100px;font-size:0.9rem;font-weight:500;margin-bottom:2rem}
+footer{background:var(--gray-900);color:#fff;padding:2.5rem 2rem;text-align:center}
+.footer-inner{max-width:1100px;margin:0 auto}
+.footer-logo{display:flex;align-items:center;justify-content:center;gap:1rem;margin-bottom:1rem}
+.footer-org{font-size:0.85rem;color:rgba(255,255,255,0.7)}
+.footer-slogan{font-size:0.9rem;color:rgba(255,255,255,0.5);margin-top:0.75rem}
+.footer-copy{font-size:0.8rem;color:rgba(255,255,255,0.35);margin-top:1rem}
+.float-btn{position:fixed;bottom:2rem;right:2rem;background:var(--red);color:#fff;border:none;border-radius:100px;padding:14px 28px;font-size:0.95rem;font-weight:500;cursor:pointer;font-family:inherit;box-shadow:0 4px 20px rgba(200,16,46,0.35);animation:float-in 0.5s ease forwards;transition:transform 0.2s,background 0.2s;z-index:200}
+.float-btn:hover{background:var(--red-dark);transform:translateY(-2px)}
+@keyframes float-in{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:640px){.about-grid{grid-template-columns:1fr}.step-arrow{display:none}}
+</style>
+
+<style>
+/* ===== HAND OVERLAY ===== */
+#hand-overlay{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;background:radial-gradient(ellipse at 40% 40%, #E8192C 0%, #9B0C22 55%, #6B0818 100%);animation:overlayIn .6s cubic-bezier(.22,1,.36,1) forwards;overflow:hidden}
+#hand-overlay::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 70% 70%, rgba(255,180,180,.12) 0%, transparent 60%);pointer-events:none}
+@keyframes overlayIn{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:scale(1)}}
+@keyframes overlayOut{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(.96)}}
+
+.overlay-hand-wrap{position:relative;display:flex;align-items:center;justify-content:center}
+.overlay-hand-svg{width:min(52vw,300px);height:auto;filter:drop-shadow(0 24px 48px rgba(0,0,0,.35));animation:bigHandWave 1.8s ease-in-out infinite alternate;transform-origin:bottom center}
+@keyframes bigHandWave{from{transform:rotate(-9deg) scale(1)}to{transform:rotate(9deg) scale(1.04)}}
+
+.overlay-rings{position:absolute;inset:-30px;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.ring{position:absolute;border-radius:50%;border:2px solid rgba(255,255,255,.15);animation:ringExpand 2.4s ease-out infinite}
+.ring:nth-child(1){width:320px;height:320px;animation-delay:0s}
+.ring:nth-child(2){width:400px;height:400px;animation-delay:.8s}
+.ring:nth-child(3){width:480px;height:480px;animation-delay:1.6s}
+@keyframes ringExpand{0%{opacity:.7;transform:scale(.6)}100%{opacity:0;transform:scale(1)}}
+
+.overlay-content{text-align:center;margin-top:2rem;position:relative;z-index:1}
+.overlay-title{font-size:clamp(1.8rem,5vw,3rem);font-weight:700;color:#fff;letter-spacing:-1px;line-height:1.2;text-shadow:0 2px 20px rgba(0,0,0,.2)}
+.overlay-sub{font-size:clamp(.9rem,2.5vw,1.2rem);color:rgba(255,255,255,.85);margin-top:.6rem;font-weight:400}
+.overlay-tap{margin-top:1.8rem;display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.35);backdrop-filter:blur(8px);color:#fff;padding:10px 26px;border-radius:100px;font-size:.9rem;font-weight:500;animation:tapPulse 1.4s ease-in-out infinite}
+@keyframes tapPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(255,255,255,.25)}50%{transform:scale(1.04);box-shadow:0 0 0 8px rgba(255,255,255,0)}}
+
+/* ===== GUIDE HAND ===== */
+#hand-guide{position:fixed;bottom:5.5rem;left:50%;transform:translateX(-50%);z-index:1000;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0;transition:opacity .5s ease,left .9s cubic-bezier(.34,1.56,.64,1),top .9s cubic-bezier(.34,1.56,.64,1),bottom .9s ease;will-change:opacity,left,top}
+#hand-guide.visible{opacity:1}
+#hand-guide.near-votes{bottom:auto}
+
+.guide-bubble{background:#C8102E;color:#fff;padding:6px 18px;border-radius:100px;font-size:.82rem;font-weight:600;white-space:nowrap;box-shadow:0 4px 16px rgba(200,16,46,.45);animation:bubbleFloat .1s ease;letter-spacing:.3px}
+@keyframes bubbleFloat{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+#guide-svg{width:68px;height:88px;filter:drop-shadow(0 6px 18px rgba(155,12,34,.5))}
+
+/* Guide hand animation modes */
+.mode-heart #guide-svg{animation:heartPose 1.6s ease-in-out infinite alternate}
+@keyframes heartPose{from{transform:rotate(-5deg) scale(1)}to{transform:rotate(5deg) scale(1.1)}}
+
+.mode-swipe #guide-svg{animation:swipeUp 1.5s ease-in-out infinite}
+@keyframes swipeUp{0%{transform:translateY(10px);opacity:.5}55%{transform:translateY(-22px);opacity:1}56%{transform:translateY(-22px);opacity:0}57%{transform:translateY(10px);opacity:0}100%{transform:translateY(10px);opacity:.5}}
+
+.mode-point #guide-svg{animation:pointTap 1s ease-in-out infinite}
+@keyframes pointTap{0%,100%{transform:translateY(0) scale(1)}40%{transform:translateY(-10px) scale(1.06)}60%{transform:translateY(-6px) scale(1.03)}}
+
+/* Tap ring animations on pointer fingertip */
+.tap-ring{animation:tapRing 1s ease-out infinite}
+.tap-ring.r2{animation-delay:.25s}
+@keyframes tapRing{0%{r:3px;opacity:.9}100%{r:22px;opacity:0}}
+
+/* ===== HEART BURST ===== */
+.heart-burst{position:fixed;pointer-events:none;z-index:9998;user-select:none;animation:heartFly var(--dur,1.4s) ease-out var(--delay,0s) forwards;transform-origin:center}
+@keyframes heartFly{0%{opacity:1;transform:translate(0,0) scale(1) rotate(0deg)}80%{opacity:.8}100%{opacity:0;transform:translate(var(--tx),var(--ty)) scale(.2) rotate(var(--rot))}}
+
+/* Cause card vote-success highlight */
+.cause-card.just-voted{animation:cardPop .45s cubic-bezier(.34,1.56,.64,1)}
+@keyframes cardPop{0%{transform:scale(1)}50%{transform:scale(1.05) translateY(-4px)}100%{transform:scale(1)}}
+</style>
+
+<h2 class="sr-only">台新銀行公益慈善基金會「您的一票，決定愛的力量」品牌形象廣告互動網頁</h2>
+
+<!-- ===== HAND OVERLAY ===== -->
+<div id="hand-overlay" onclick="dismissOverlay()">
+  <div class="overlay-rings">
+    <div class="ring"></div><div class="ring"></div><div class="ring"></div>
+  </div>
+  <div class="overlay-hand-wrap">
+    <svg class="overlay-hand-svg" viewBox="0 0 100 128" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="ovRed" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#F52038"/><stop offset="100%" stop-color="#8A0B1C"/>
+        </linearGradient>
+        <filter id="ovShadow"><feDropShadow dx="2" dy="5" stdDeviation="4" flood-color="rgba(80,0,0,.4)"/></filter>
+      </defs>
+      <g filter="url(#ovShadow)">
+        <ellipse cx="11" cy="66" rx="9" ry="21" transform="rotate(-22 11 66)" fill="url(#ovRed)"/>
+        <rect x="24" y="15" width="15" height="66" rx="7.5" fill="url(#ovRed)"/>
+        <rect x="41" y="6" width="16" height="75" rx="8" fill="url(#ovRed)"/>
+        <rect x="59" y="12" width="15" height="69" rx="7.5" fill="url(#ovRed)"/>
+        <rect x="76" y="28" width="13" height="53" rx="6.5" fill="url(#ovRed)"/>
+        <path d="M24,76 L89,76 Q90,95 86,108 Q78,124 54,126 Q28,124 14,108 Q10,95 14,84Z" fill="url(#ovRed)"/>
+        <ellipse cx="16" cy="90" rx="11" ry="18" fill="url(#ovRed)"/>
+        <rect x="25" y="16" width="13" height="9" rx="3.5" fill="rgba(255,255,255,.18)"/>
+        <rect x="42" y="7" width="14" height="9" rx="3.5" fill="rgba(255,255,255,.18)"/>
+        <rect x="60" y="13" width="13" height="9" rx="3.5" fill="rgba(255,255,255,.18)"/>
+        <rect x="77" y="29" width="11" height="8" rx="3" fill="rgba(255,255,255,.18)"/>
+      </g>
+    </svg>
+  </div>
+  <div class="overlay-content">
+    <div class="overlay-title">動動手指<br>讓愛被看見 ♥</div>
+    <div class="overlay-sub">您的每一票，都是改變的力量</div>
+    <div class="overlay-tap">👆 點擊任何地方開始</div>
+  </div>
+</div>
+
+<!-- ===== GUIDE HAND ===== -->
+<div id="hand-guide" aria-hidden="true">
+  <div id="guide-bubble" class="guide-bubble">動動手指，投票支持 ♥</div>
+  <svg id="guide-svg" viewBox="0 0 100 128" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="gRed" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#E8192C"/><stop offset="100%" stop-color="#9B0C22"/>
+      </linearGradient>
+      <filter id="gShadow"><feDropShadow dx="1" dy="3" stdDeviation="3" flood-color="rgba(80,0,0,.35)"/></filter>
+    </defs>
+
+    <!-- POSE: heart (bắntim) - default -->
+    <g id="g-heart" filter="url(#gShadow)">
+      <rect x="40" y="7" width="16" height="72" rx="8" fill="url(#gRed)"/>
+      <rect x="41" y="8" width="14" height="9" rx="3.5" fill="rgba(255,255,255,.2)"/>
+      <ellipse cx="24" cy="26" rx="9" ry="21" transform="rotate(18 24 26)" fill="url(#gRed)"/>
+      <text x="32" y="13" font-size="13" fill="white" text-anchor="middle" font-family="sans-serif">♥</text>
+      <ellipse cx="60" cy="77" rx="10" ry="10" fill="url(#gRed)"/>
+      <ellipse cx="72" cy="79" rx="9" ry="9" fill="url(#gRed)"/>
+      <ellipse cx="83" cy="81" rx="8" ry="8" fill="url(#gRed)"/>
+      <path d="M24,78 L88,78 Q89,97 85,110 Q77,124 54,126 Q28,124 15,110 Q11,97 15,86Z" fill="url(#gRed)"/>
+      <ellipse cx="18" cy="92" rx="11" ry="18" fill="url(#gRed)"/>
+    </g>
+
+    <!-- POSE: swipe (open palm) -->
+    <g id="g-open" style="display:none" filter="url(#gShadow)">
+      <ellipse cx="11" cy="66" rx="9" ry="21" transform="rotate(-22 11 66)" fill="url(#gRed)"/>
+      <rect x="24" y="15" width="15" height="66" rx="7.5" fill="url(#gRed)"/>
+      <rect x="41" y="6" width="16" height="75" rx="8" fill="url(#gRed)"/>
+      <rect x="59" y="12" width="15" height="69" rx="7.5" fill="url(#gRed)"/>
+      <rect x="76" y="28" width="13" height="53" rx="6.5" fill="url(#gRed)"/>
+      <path d="M24,76 L89,76 Q90,95 86,108 Q78,124 54,126 Q28,124 14,108 Q10,95 14,84Z" fill="url(#gRed)"/>
+      <ellipse cx="16" cy="90" rx="11" ry="18" fill="url(#gRed)"/>
+    </g>
+
+    <!-- POSE: pointer -->
+    <g id="g-point" style="display:none" filter="url(#gShadow)">
+      <rect x="40" y="7" width="16" height="72" rx="8" fill="url(#gRed)"/>
+      <rect x="41" y="8" width="14" height="9" rx="3.5" fill="rgba(255,255,255,.2)"/>
+      <circle class="tap-ring r1" cx="48" cy="10" r="3" fill="none" stroke="rgba(255,120,140,.7)" stroke-width="2"/>
+      <circle class="tap-ring r2" cx="48" cy="10" r="3" fill="none" stroke="rgba(255,120,140,.45)" stroke-width="1.5"/>
+      <ellipse cx="60" cy="77" rx="10" ry="10" fill="url(#gRed)"/>
+      <ellipse cx="72" cy="79" rx="9" ry="9" fill="url(#gRed)"/>
+      <ellipse cx="83" cy="81" rx="8" ry="8" fill="url(#gRed)"/>
+      <ellipse cx="21" cy="80" rx="9" ry="17" transform="rotate(-14 21 80)" fill="url(#gRed)"/>
+      <path d="M24,78 L88,78 Q89,97 85,110 Q77,124 54,126 Q28,124 15,110 Q11,97 15,86Z" fill="url(#gRed)"/>
+      <ellipse cx="18" cy="92" rx="11" ry="18" fill="url(#gRed)"/>
+    </g>
+  </svg>
+</div>
+
+<div style="min-height:100vh">
+
+<header>
+  <div class="header-inner">
+    <!-- ✅ LOGO 1: Header - đã xóa viền, chỉ còn ảnh -->
+    <img src="1.png" alt="台新銀行公益慈善基金會" style="height:48px;width:auto;object-fit:contain;flex-shrink:0;">
+    <div class="header-divider"></div>
+    <div class="header-text">
+      <h1>台新銀行公益慈善基金會</h1>
+      <p>您的一票，決定愛的力量</p>
+    </div>
+    <nav class="header-nav">
+      <a onclick="scrollTo('#about')">關於活動</a>
+      <a onclick="scrollTo('#steps')">如何投票</a>
+      <a onclick="scrollTo('#vote')">立即投票</a>
+      <a class="btn-vote-nav" onclick="scrollTo('#vote')">立即投票 ♥</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-inner">
+    <!-- ✅ LOGO 2: Hero - đã xóa viền chữ nhật, chỉ còn ảnh -->
+    <img src="1.png" alt="您的一票，決定愛的力量" style="width:260px;max-width:80%;height:auto;object-fit:contain;margin:0 auto 2rem;display:block;">
+    <div class="hearts-row">
+      <span class="heart-icon">♥</span>
+      <span class="heart-icon">♥</span>
+      <span class="heart-icon">♥</span>
+      <span class="heart-icon">♥</span>
+      <span class="heart-icon">♥</span>
+    </div>
+    <div class="hero-slogan">動動手指，<span>讓愛</span>被看見</div>
+    <div class="hero-sub">每一票，都是改變的開始</div>
+    <div class="hero-org">— 台新銀行公益慈善基金會 呈獻 —</div>
+    <div class="hero-buttons">
+      <button class="btn-primary" onclick="scrollTo('#vote')">♥ 立即投票支持</button>
+      <button class="btn-outline" onclick="scrollTo('#about')">了解更多</button>
+    </div>
+  </div>
+</div>
+
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item"><div class="stat-num">4億+</div><div class="stat-label">累計捐出公益基金</div></div>
+    <div class="stat-item"><div class="stat-num">4,000+</div><div class="stat-label">非營利組織參與提案</div></div>
+    <div class="stat-item"><div class="stat-num">2,000+</div><div class="stat-label">團體獲得公益基金</div></div>
+    <div class="stat-item"><div class="stat-num">656萬+</div><div class="stat-label">人次直接受惠</div></div>
+    <div class="stat-item"><div class="stat-num">4百萬+</div><div class="stat-label">人上網參與投票</div></div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div>
+        <div class="section-tag">關於活動</div>
+        <h2 class="section-title">全台灣最大的<br><em>公益票選平台</em></h2>
+        <p class="section-desc">「您的一票，決定愛的力量」是由台新銀行公益慈善基金會推出的大型公益票選平台，每年11月邀請全台民眾共同參與，用一票支持您關心的社福團體。</p>
+        <ul class="about-list">
+          <li>每人擁有十票，可支持不同單位提案</li>
+          <li>票選結果決定公益基金分配</li>
+          <li>涵蓋社會福利、數位學習、社會企業、公益傳播四大領域</li>
+          <li>已舉辦超過十六年，總投票數逾千萬票</li>
+          <li>讓非營利組織學習網路宣傳、提升知名度</li>
+        </ul>
+      </div>
+      <div class="about-visual">
+        <svg viewBox="0 0 160 145" width="160" height="145" style="display:block;margin:0 auto 1rem">
+          <path d="M80 135 C80 135 10 90 10 45 C10 20 30 5 55 5 C67 5 78 12 80 20 C82 12 93 5 105 5 C130 5 150 20 150 45 C150 90 80 135 80 135Z" fill="#C8102E"/>
+        </svg>
+        <p class="about-visual-desc">運用創新思維，利用現代科技做公益<br>讓每一份愛心都能被看見、被實現</p>
+        <div style="margin-top:1.5rem;display:flex;gap:1rem;justify-content:center">
+          <div style="text-align:center">
+            <div style="font-size:1.5rem;font-weight:700;color:var(--red)">11月</div>
+            <div style="font-size:0.8rem;color:var(--gray-600)">年度投票月份</div>
+          </div>
+          <div style="width:1px;background:#ddd"></div>
+          <div style="text-align:center">
+            <div style="font-size:1.5rem;font-weight:700;color:var(--red)">16年</div>
+            <div style="font-size:0.8rem;color:var(--gray-600)">活動舉辦年數</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="steps" class="steps-bg">
+  <div class="section-inner">
+    <div class="section-tag">參與步驟</div>
+    <h2 class="section-title">三個簡單步驟，<em>讓愛發生</em></h2>
+    <p class="section-desc">動動手指，就能支持您關心的社福團體，讓公益基金流向最需要的地方。</p>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <div class="step-title">認識提案</div>
+        <div class="step-desc">瀏覽各社福團體的提案內容，了解他們的服務對象與計畫目標，找到您最關心的議題。</div>
+        <div class="step-arrow">→</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <div class="step-title">線上投票</div>
+        <div class="step-desc">每人擁有十票，可分配給不同的團體提案。動動手指、滑滑手機，投票就是最簡單的公益實踐。</div>
+        <div class="step-arrow">→</div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <div class="step-title">愛心實現</div>
+        <div class="step-desc">依票選名額順序分配公益基金，獲選團體執行提案並公開結案，全程透明可追蹤。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="vote" class="vote-section">
+  <div class="section-inner">
+    <div class="section-tag">互動體驗</div>
+    <h2 class="section-title">模擬投票，<em>感受改變的力量</em></h2>
+    <p class="section-desc">選擇您最想支持的公益提案，每人共有 <strong style="color:var(--red)">10票</strong>，可分配給不同團體。</p>
+    <div class="vote-box">
+      <div class="vote-header">
+        <div class="vote-title">選擇您支持的公益提案</div>
+        <div class="vote-counter">
+          <span class="vote-counter-label">剩餘票數</span>
+          <span class="vote-counter-num" id="remaining-votes">10</span>
+          <span class="vote-counter-label">票</span>
+        </div>
+      </div>
+      <div class="causes-grid" id="causes-grid"></div>
+      <div class="vote-remaining">您還有 <span id="remaining-display">10</span> 票可以使用，一起讓愛被看見！</div>
+      <div class="vote-msg" id="vote-msg">♥ 感謝您的支持！您的每一票都是改變的力量。</div>
+    </div>
+  </div>
+</section>
+
+<section class="impact-bg">
+  <div class="section-inner">
+    <div class="impact-title">十六年的愛，無法估量的影響力</div>
+    <div class="impact-sub">台新銀行公益慈善基金會，持續用科技讓公益發光</div>
+    <div class="impact-grid">
+      <div class="impact-item"><div><span class="impact-num">4</span><span class="impact-unit">億+</span></div><div class="impact-label">捐出公益基金（元）</div></div>
+      <div class="impact-item"><div><span class="impact-num">4,000</span><span class="impact-unit">+</span></div><div class="impact-label">非營利組織參與</div></div>
+      <div class="impact-item"><div><span class="impact-num">656</span><span class="impact-unit">萬+</span></div><div class="impact-label">人次直接受惠</div></div>
+      <div class="impact-item"><div><span class="impact-num">1,000</span><span class="impact-unit">萬+</span></div><div class="impact-label">總投票數（票）</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-section">
+  <div class="cta-inner">
+    <div class="cta-date">📅 每年 11 月 全台公益月</div>
+    <div class="cta-big">您的一票，<br><em>決定愛的力量</em></div>
+    <p class="cta-desc">不需要捐款，只需要動動手指，您的投票就能決定公益基金的流向。讓我們一起，讓更多社福團體的努力被看見、被實現。</p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+      <button class="btn-primary" style="font-size:1.05rem;padding:16px 40px">♥ 前往官網投票</button>
+      <button class="btn-outline" style="font-size:1.05rem;padding:16px 40px">分享給朋友</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">
+      <!-- ✅ LOGO 3: Footer - đã xóa viền, dùng filter trắng -->
+      <img src="1.png" alt="台新銀行公益慈善基金會" style="height:40px;width:auto;object-fit:contain;filter:brightness(0) invert(1);opacity:0.85;">
+      <div class="footer-org">台新銀行公益慈善基金會</div>
+    </div>
+    <div class="footer-slogan">「您的一票，決定愛的力量」— 更多機會被看見・更多改變會實現</div>
+    <div style="margin-top:1rem;font-size:0.85rem;color:rgba(255,255,255,0.5)">
+      🌐 www.taishincharity.org.tw &nbsp;|&nbsp; 📘 taishincharity &nbsp;|&nbsp; ▶ YouTube: taishincharity
+    </div>
+    <div class="footer-copy">© 台新銀行公益慈善基金會 版權所有</div>
+  </div>
+</footer>
+
+<button class="float-btn" onclick="scrollTo('#vote')">♥ 立即投票</button>
+
+</div>
+
+<script>
+function scrollTo(id){document.querySelector(id).scrollIntoView({behavior:'smooth'})}
+
+/* ===== HAND CONTROLLER ===== */
+const Hand = {
+  phase: 'overlay',
+  voteCount: 0,
+
+  init() {
+    // Overlay already visible on load
+  },
+
+  dismiss() {
+    const ov = document.getElementById('hand-overlay');
+    ov.style.animation = 'overlayOut .6s cubic-bezier(.55,0,1,.45) forwards';
+    setTimeout(() => {
+      ov.style.display = 'none';
+      this.showGuide();
+    }, 580);
+  },
+
+  showGuide() {
+    const guide = document.getElementById('hand-guide');
+    guide.classList.add('visible');
+    this.setMode('heart');
+    setTimeout(() => this.startSwipe(), 2400);
+  },
+
+  setMode(mode) {
+    const guide = document.getElementById('hand-guide');
+    guide.className = guide.className.replace(/mode-\w+/g, '').trim();
+    guide.classList.add('visible', 'mode-' + mode);
+    // toggle SVG poses
+    const poses = {heart: 'g-heart', open: 'g-open', point: 'g-point'};
+    Object.entries(poses).forEach(([k, id]) => {
+      const el = document.getElementById(id);
+      if (el) el.style.display = (k === mode || (mode === 'swipe' && k === 'open')) ? '' : 'none';
+    });
+  },
+
+  startSwipe() {
+    document.getElementById('guide-bubble').textContent = '向上滑動，找到投票區 ↑';
+    this.setMode('swipe');
+    this.watchVoteSection();
+  },
+
+  watchVoteSection() {
+    const voteSection = document.getElementById('vote');
+    if (!voteSection) return;
+    const obs = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting && this.phase !== 'pointing') {
+        this.phase = 'pointing';
+        obs.disconnect();
+        this.startPointing();
+      }
+    }, { threshold: 0.25 });
+    obs.observe(voteSection);
+  },
+
+  startPointing() {
+    const firstCard = document.querySelector('.cause-card');
+    if (!firstCard) return;
+
+    const guide = document.getElementById('hand-guide');
+    const rect = firstCard.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top - 44;
+
+    guide.style.left = cx + 'px';
+    guide.style.bottom = 'auto';
+    guide.style.top = cy + 'px';
+    guide.style.transform = 'translate(-50%, 0)';
+    guide.classList.add('near-votes');
+
+    document.getElementById('guide-bubble').textContent = '點這裡投票 ♥';
+    this.setMode('point');
+  },
+
+  onVote(cardIndex) {
+    this.voteCount++;
+    // After guiding once, drift hand to hover next unvoted card
+    if (this.voteCount >= 1 && this.phase === 'pointing') {
+      const unvoted = document.querySelectorAll('.cause-card:not(.voted)');
+      if (unvoted.length > 0) {
+        const rect = unvoted[0].getBoundingClientRect();
+        const guide = document.getElementById('hand-guide');
+        guide.style.left = (rect.left + rect.width / 2) + 'px';
+        guide.style.top = (rect.top - 44) + 'px';
+      }
+    }
+    if (this.voteCount >= 3) {
+      setTimeout(() => {
+        const guide = document.getElementById('hand-guide');
+        guide.style.opacity = '0';
+        guide.style.transform += ' scale(.7)';
+      }, 1800);
+    }
+  }
+};
+
+/* ===== OVERLAY DISMISS ===== */
+function dismissOverlay() { Hand.dismiss(); }
+
+/* ===== HEART BURST ===== */
+function burstHearts(cx, cy) {
+  const symbols = ['❤️','🩷','💕','💗','💖','💝','♥️'];
+  const count = 22;
+  for (let i = 0; i < count; i++) {
+    const el = document.createElement('div');
+    el.className = 'heart-burst';
+    const angle = (Math.random() * 160 - 80) * (Math.PI / 180); // fan upward
+    const dist = 80 + Math.random() * 160;
+    const tx = Math.sin(angle) * dist;
+    const ty = -(Math.cos(angle) * dist * (0.6 + Math.random() * 0.6));
+    const dur = (0.9 + Math.random() * 0.8).toFixed(2);
+    const delay = (Math.random() * 0.35).toFixed(2);
+    const size = (0.9 + Math.random() * 1.4).toFixed(2);
+    const rot = (Math.random() * 360 - 180).toFixed(0) + 'deg';
+    el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+    el.style.cssText = `left:${cx}px;top:${cy}px;font-size:${size}rem;--tx:${tx.toFixed(0)}px;--ty:${ty.toFixed(0)}px;--rot:${rot};--dur:${dur}s;--delay:${delay}s;`;
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), (parseFloat(dur) + parseFloat(delay) + 0.3) * 1000);
+  }
+}
+
+/* ===== VOTE LOGIC ===== */
+const causes=[
+  {icon:'👶',name:'兒少福利',field:'社會福利',votes:342},
+  {icon:'👴',name:'老人照護',field:'社會福利',votes:289},
+  {icon:'♿',name:'身心障礙服務',field:'社會福利',votes:415},
+  {icon:'💻',name:'數位學習',field:'數位學習',votes:198},
+  {icon:'🏢',name:'社會企業',field:'社會企業',votes:156},
+  {icon:'📢',name:'公益傳播',field:'公益傳播',votes:271},
+  {icon:'🌿',name:'弱勢族群服務',field:'社會福利',votes:322},
+  {icon:'📚',name:'教育培力',field:'數位學習',votes:187}
+];
+let remaining=10;
+let userVotes={};
+const maxVotes=2;
+
+function renderCauses(){
+  const grid=document.getElementById('causes-grid');
+  const total=causes.reduce((a,c)=>a+c.votes,0);
+  grid.innerHTML=causes.map((c,i)=>{
+    const pct=Math.round(c.votes/total*100);
+    const uv=userVotes[i]||0;
+    const voted=uv>0;
+    return `<div class="cause-card${voted?' voted':''}" id="card-${i}">
+      <span class="cause-icon">${c.icon}</span>
+      <div class="cause-name">${c.name}</div>
+      <div class="cause-votes">${c.field} · ${c.votes}票 (${pct}%)</div>
+      <div class="cause-bar"><div class="cause-bar-fill" style="width:${pct}%"></div></div>
+      <button class="vote-btn" onclick="castVote(${i})">${voted?'已投 '+uv+' 票':'投票支持'}</button>
+    </div>`;
+  }).join('');
+}
+
+function castVote(i){
+  if(remaining<=0){
+    const msg=document.getElementById('vote-msg');
+    msg.style.display='block';
+    msg.textContent='♥ 您的票數已全部使用完畢！感謝支持！';
+    return;
+  }
+  if((userVotes[i]||0)>=maxVotes){alert('每個提案最多投 '+maxVotes+' 票喔！');return;}
+  userVotes[i]=(userVotes[i]||0)+1;
+  causes[i].votes++;
+  remaining--;
+  document.getElementById('remaining-votes').textContent=remaining;
+  document.getElementById('remaining-display').textContent=remaining;
+
+  // Heart burst from card center
+  const card = document.getElementById('card-' + i);
+  if (card) {
+    const r = card.getBoundingClientRect();
+    burstHearts(r.left + r.width / 2, r.top + r.height / 3);
+    card.classList.add('just-voted');
+    setTimeout(() => card.classList.remove('just-voted'), 500);
+  }
+
+  // Notify hand guide
+  Hand.onVote(i);
+
+  if(remaining===0){
+    const msg=document.getElementById('vote-msg');
+    msg.style.display='block';
+    msg.textContent='♥ 感謝您的支持！您的每一票都是改變的力量。';
+  }
+  renderCauses();
+}
+
+renderCauses();
+Hand.init();
+</script>
